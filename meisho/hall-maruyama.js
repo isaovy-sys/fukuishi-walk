@@ -22,6 +22,14 @@ export function keidai(T,H){
    B.slab(side,x-.44,x+.44,.2,4.78,1.35,'be')
    for(let k=0;k<3;k++)B.slab(side,x-.67-k*.28,x+.67+k*.28,10.32+.48*k,10.81+.48*k,1.33,'iv')
   }
+  // 正面と側面の庇下の連続照明、窓を区切る金属の縦枠
+  B.slab(side,.1,w-.1,4.92,5.06,1.84,'al')
+  B.face(side,.15,w-.15,4.93,5.04,1.87,warm,1)
+  for(let j=1;j<5;j++){
+   const x=.91+(w-1.82)*j/5
+   B.slab(side,x-.26,x+.26,5.38,10.39,1.28,'iv')
+   B.slab(side,x-.16,x+.16,5.4,10.15,1.31,'rf')
+  }
   if(side!==2){
    B.slab(side,w*.29,w*.71,5.61,11.45,1.51,'iv')
    B.face(side,w*.31,w*.69,6.41,10.85,1.55,logo,1)
@@ -35,7 +43,10 @@ export function keidai(T,H){
  portal(F,22.5,-.95,8.2,4.32,'dk')
  for(let [u,v,a]of [[0,57,1],[45,0,-1]]){
   let [x,z]=F.P(u,v)
-  portal(frame(x,z,.166*a,.9861*a,F.y),28.5,-.95,8.2,4.32,'dk')
+  const sideDoor=frame(x,z,-.166*a,.9861*a,F.y)
+  portal(sideDoor,28.5,-.95,8.2,4.32,'dk')
+  sideDoor.box(23.8,33.2,-2.58,.02,4.52,4.86,'al')
+  for(let u of [24.1,32.9])sideDoor.box(u-.13,u+.13,-2.43,-2.17,-.2,4.54,'iv')
  }
  hvac(F,8,12.1,8)
  for(let j=0;j<8;j++)box(8+j*4.5,11+j*4.5,21,41,12.1,12.38,'al','gr')

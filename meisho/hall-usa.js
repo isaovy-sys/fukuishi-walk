@@ -1,6 +1,7 @@
 // https://p-town.dmm.com/shops/fukui/9004。位置は初期地図の建物輪郭。外観と設備、一部の奥行きは推定。
+import {garage} from './usa-parking.js'
 import {hall} from './hall-kit.js'
-export const info={名前:'スーパーUSA開発店',枚:'0_0',原点:[1701.9,-2639.8],消す:[],木:[],札:[],遠く:1750}
+export const info={名前:'スーパーUSA開発店',枚:'0_0',原点:[1701.9,-2639.8],消す:[[-5.4,-33.1]],木:[],札:[],遠く:1750}
 export function keidai(T,H){
  const q=hall(T,H),{frame,sign,glass,win2,tile,sand,logo,mark,name,enter,warm,portal,plant,hvac}=q
  // 駐車場・歩行帯・既存棟をそのまま利用。既存西面前に外装を重ねる。
@@ -54,9 +55,23 @@ export function keidai(T,H){
  }
  for(let x of [l*.25,l*.75]){
   portal(F,x,-3.6,7.74,4.72,'bk')
+  box(x-4.33,x+4.33,-5.29,-3.34,4.64,4.89,'co')
+  box(x-4.31,x+4.31,-5.32,-5.27,4.78,4.86,'al')
+  for(let i=-3;i<=3;i++){
+   const m=x+i*1.15
+   box(m-.39,m+.39,-5.08,-4.93,4.585,4.65,'wh')
+  }
+  for(let s of [-1,1]){
+   const m=x+s*3.94
+   box(m-.14,m+.14,-4.66,-4.36,-.3,4.65,'al')
+   box(m-.2,m+.2,-4.73,-4.28,-.28,.52,'co')
+   box(m-.08,m+.08,-4.7,-4.63,1.2,3.93,'wh')
+  }
+  box(x-3.65,x+3.65,-5.2,-4.16,.025,.052,'co')
   box(x-4.07,x+4.07,-4.7,-3.32,4.86,6.34,'bk')
   wall.face(0,x-3.76,x+3.76,5.02,6.16,4.73,sign(950,857,1060,89,'スーパーUSA　開発店','#282523','#fff4d4',69,.69),1)
  }
  for(let x of [1.7,6,19.5,22.1,24.7,27.3,30,32.7,45,49])plant(F,x,-4.36)
+ garage(q,H)
  return q.finish()
 }

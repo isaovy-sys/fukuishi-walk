@@ -28,6 +28,25 @@ export function hall(T,H){
   B.face(0,w*.24,w*.76,h-.67,h-.21,.11,enter,1)
   for(let j=0;j<=8;j++)box(l+j*w/8-.05,l+j*w/8+.05,d-.095,d,0,h,trim)
   for(let k of [1.05,1.22,h-.72])box(l,l+w,d-.13,d,k,k+.045,'rf')
+  // 風除室の両引き戸。暗い反射は既存の窓の絵を再利用し、動的反射は増やさない。
+  const half=Math.min(w*.245,2.32),dh=Math.min(2.8,h-.84)
+  box(c-half-.09,c+half+.09,d-.32,d-.12,dh-.14,dh+.08,'al')
+  box(c-.18,c+.18,d-.365,d-.32,dh-.1,dh+.014,'bk')
+  box(c-half,c+half,d-.89,d-.13,.012,.033,'co')
+  for(const s of [-1,1]){
+   const u=c+s*half
+   const m=w/2+s*half*.5
+   B.face(0,m-half*.5,m+half*.5,.04,dh-.14,.18,win2,1)
+   box(u-.058,u+.058,d-.28,d-.13,.02,dh,'al')
+   B.face(0,m-half*.48,m+half*.48,1.04,1.14,.216,'iv')
+   B.face(0,m-.12,m+.12,1.24,1.34,.221,'bl')
+   const edge=w/2+s*(half+.52)
+   B.face(0,edge-.32,edge+.32,.94,1.93,.152,'al')
+   B.face(0,edge-.27,edge+.27,1,1.87,.158,'iv')
+   B.face(0,edge-.27,edge+.27,1.71,1.87,.163,s===1?'rd':'bl')
+   for(let j=0;j<4;j++)B.face(0,edge-.19,edge+.19,1.16+j*.113,1.192+j*.113,.166,'gr')
+  }
+  box(c-.032,c+.032,d-.24,d-.18,.02,dh-.14,'al')
   box(l-.52,l+w+.52,d-1.42,d+.1,h-.04,h+.28,trim,'gr')
   B.face(0,.16,w-.16,h+.03,h+.12,1.43,warm,1)
   for(let s of [-1,1]){
@@ -38,9 +57,9 @@ export function hall(T,H){
  }
  function plant(f,u,v,h=0){
   f.round(u,v,[[.42,h-.4],[.61,h+.52],[.02,h+.54]],10,'gr')
-  f.round(u,v,[[.3,h+.45],[.74,h+.72],[.72,h+1.24],[.49,h+1.64],[0,h+1.78]],12,[1311,539,1350,577])
+  f.round(u,v,[[.3,h+.45],[.74,h+.72],[.72,h+1.24],[.49,h+1.64],[0,h+1.78]],12,[2035,6,2045,27])
  }
- R(1310,537,48,44,'#41563a')
+ R(2032,2,16,32,'#41563a')
  function hvac(f,x,z,n){
   for(let j=0;j<n;j++){
    let a=x+j*2.8
