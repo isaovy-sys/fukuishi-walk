@@ -40,4 +40,13 @@ export function swing(C,dt){
  const t=C.doorTime+=dt,ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
  C.doorAngle=1.08*ease(t/.42)*(1-ease((t-.69)/.38))
  if(t>=1.07){C.doorTime=0;C.doorAngle=0}
+}export function passengerDoors(body){
+ const parts={}
+ for(const s of [-1,1]){
+  const cut=split(body,[v=>s*v[0]-.69,v=>v[1]-.276,v=>1.693-v[1],v=>v[2]+.066,v=>1.115-v[2],v=>1.007+.18*v[1]-v[2]])
+  body=cut[0];parts[s<0?'left':'right']=cut[1]
+ }
+ const [fixed,hatch]=split(body,[v=>v[2]-2.17,v=>v[1]-.355,v=>1.731-v[1],...[-1,1].flatMap(s=>[v=>.638-s*v[0],v=>.684-.057*v[1]-s*v[0]])])
+ ;[parts.gate,parts.leaf]=split(hatch,[v=>.222-v[0],v=>1.697-v[1]])
+ return [fixed,parts]
 }
