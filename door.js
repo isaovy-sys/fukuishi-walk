@@ -1,6 +1,6 @@
 // 右前ドアだけを分割。境界で三角形を切り、面の向きと材質を引き継ぐ。
-export function driverDoor(g){
- const planes=[v=>v[0]-.706,v=>v[1]-.254,v=>1.719-v[1],v=>-.066-v[2],v=>v[2]+1.016,v=>v[2]+1.016-.59*(v[1]-1.035)]
+export function driverDoor(g){return split(g,[v=>v[0]-.706,v=>v[1]-.254,v=>1.719-v[1],v=>-.066-v[2],v=>v[2]+1.016,v=>v[2]+1.016-.59*(v[1]-1.035)])}
+function split(g,planes){
  const vertices=Array.from({length:g.p.length/3},(_,i)=>[...g.p.subarray(i*3,i*3+3),...g.n.subarray(i*3,i*3+3),g.c[i*4]])
  function batch(){
   const map=new Map(),p=[],n=[],c=[],i=[]
